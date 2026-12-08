@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep the requested long-form site at the index route with section anchors, because the PRD explicitly requires home-section navigation.
+- Keep season, consultation formatting and announcement configuration in a browser-safe shared module so UI and business-rule tests use the same rules.
+- Keep the official WhatsApp unconfigured until confirmed, never substitute an invented destination.
+- Store uploaded media as CDN asset pointers; the favicon remains a small public image as required by browsers.

@@ -13,6 +13,39 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
+const googleTagManagerIds = ["GTM-KD5TQ23N", "GTM-NFWZQ5MP"];
+const googleTagManagerScript = `
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+
+for (const containerId of ${JSON.stringify(googleTagManagerIds)}) {
+  const containerScript = document.createElement('script');
+  containerScript.async = true;
+  containerScript.src = 'https://www.googletagmanager.com/gtm.js?id=' + containerId;
+  document.head.appendChild(containerScript);
+}
+`;
+const googleTagManagerFallback = googleTagManagerIds
+  .map(
+    (id) =>
+      `<iframe src="https://www.googletagmanager.com/ns.html?id=${id}" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe>`,
+  )
+  .join("");
+
+const metaPixelId = "1501082081963979";
+const metaPixelScript = `
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '${metaPixelId}');
+fbq('track', 'PageView');
+`;
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -93,7 +126,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "icon", href: `${import.meta.env.BASE_URL}favicon.png`, type: "image/png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,700&display=swap" },
@@ -110,8 +143,16 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="pt-BR">
       <head>
         <HeadContent />
+        <script dangerouslySetInnerHTML={{ __html: googleTagManagerScript }} />
+        <script dangerouslySetInnerHTML={{ __html: metaPixelScript }} />
       </head>
       <body>
+        <noscript dangerouslySetInnerHTML={{ __html: googleTagManagerFallback }} />
+        <noscript
+          dangerouslySetInnerHTML={{
+            __html: `<img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=${metaPixelId}&amp;ev=PageView&amp;noscript=1" />`,
+          }}
+        />
         {children}
         <Scripts />
       </body>

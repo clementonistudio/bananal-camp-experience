@@ -8,11 +8,17 @@
 // hosting already compresses at the edge.
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import type { ConfigEnv } from "vite";
 
-export default defineConfig({
-  tanstackStart: {
-    // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-    // nitro/vite builds from this
-    server: { entry: "server" },
-  },
-});
+export default (env: ConfigEnv) => {
+  const pagesPreview = env.mode === "pages";
+
+  return defineConfig({
+    ...(pagesPreview ? { vite: { base: "/bananal-camp-experience/" }, nitro: false as const } : {}),
+    tanstackStart: {
+      // Keep SSR errors routed through src/server.ts.
+      server: { entry: "server" },
+      ...(pagesPreview && { prerender: { enabled: true, crawlLinks: false } }),
+    },
+  })(env);
+};

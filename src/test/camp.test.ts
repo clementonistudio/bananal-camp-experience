@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { announcement, consultationMessage, months, schedule, shouldShowAnnouncement, weeks } from '@/lib/camp';
+import { announcement, consultationMessage, months, schedule, shouldShowAnnouncement, weeks, whatsappUrl } from '@/lib/camp';
 
 describe('Regras da temporada 2027', () => {
   it('oferece junho a outubro com quatro semanas por mês', () => {
@@ -12,6 +12,13 @@ describe('Regras da temporada 2027', () => {
   it('reflete a troca de mês sem carregar a escolha anterior', () => {
     expect(consultationMessage('Setembro', 1)).toContain('primeira semana de setembro de 2027');
     expect(consultationMessage('Novembro', 5)).toBeNull();
+  });
+  it('abre o WhatsApp oficial com ou sem a mensagem da semana', () => {
+    expect(whatsappUrl()).toBe('https://wa.me/5563991019101');
+    const message = consultationMessage('Agosto', 2);
+    const url = new URL(whatsappUrl(message ?? undefined));
+    expect(url.origin + url.pathname).toBe('https://wa.me/5563991019101');
+    expect(url.searchParams.get('text')).toContain('segunda semana de agosto de 2027');
   });
   it('oculta o aviso fechado e mostra uma nova publicação', () => {
     expect(shouldShowAnnouncement(announcement.id)).toBe(false);

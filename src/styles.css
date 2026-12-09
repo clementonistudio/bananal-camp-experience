@@ -233,9 +233,10 @@ h1, h2, h3 { font-weight: 700; }
   --mosaic-square: clamp(76px, min(29cqw, 32svh), 180px);
   --mosaic-gap: 10px;
   --mosaic-height: calc(2 * var(--mosaic-square) + var(--mosaic-gap));
+  --mosaic-lead-width: calc(var(--mosaic-height) * 5 / 4);
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: calc(var(--mosaic-height) * 5 / 4) var(--mosaic-square) var(--mosaic-square) calc(var(--mosaic-square) * 16 / 9);
+  grid-auto-columns: var(--mosaic-lead-width) var(--mosaic-square) var(--mosaic-square) calc(var(--mosaic-square) * 16 / 9);
   grid-template-rows: repeat(2, var(--mosaic-square));
   gap: var(--mosaic-gap);
   overflow-x: auto;
@@ -399,6 +400,10 @@ figcaption { font-size: 12px; text-transform: uppercase; margin-top: 12px; color
   .species-list { grid-template-columns: 1fr 1fr; }
 }
 @media(max-width:640px) {
+  .camp-gallery-track {
+    --mosaic-square: clamp(88px, min(48cqw - 5px, 28svh), 230px);
+    --mosaic-lead-width: calc(var(--mosaic-height) * 4 / 5);
+  }
   .species-gallery { grid-template-columns: minmax(0, 1fr); }
   .species-gallery .species-frame { grid-area: 1 / 1; }
   .species-controls { display: flex; grid-area: 3 / 1; }
@@ -435,7 +440,7 @@ figcaption { font-size: 12px; text-transform: uppercase; margin-top: 12px; color
   .stay-photos img { height: 260px; }
   .amenities { gap: 15px 20px; font-size: 13px; }
   .photo-story > img { height: 310px; }
-  .photo-story.reverse > .camp-gallery { grid-row: 1; }
+  .photo-story > .camp-gallery { grid-row: 2; }
   .packing-list { gap: 0 18px; font-size: 15px; }
   .packing-list li { gap: 8px; }
   .package-heading { grid-template-columns: 1fr; }

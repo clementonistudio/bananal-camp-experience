@@ -20,6 +20,12 @@ function assetUrl(asset: { project_id: string; url: string }) {
     : asset.url;
 }
 
+const shareUrl = import.meta.env.MODE === 'pages'
+  ? 'https://clementonistudio.github.io/bananal-camp-experience/'
+  : 'https://www.bananalcamp.com.br/';
+const shareImage = `${shareUrl}hero-compartilhamento.jpg`;
+const heroAlt = 'Vista aérea do píer e dos barcos do Bananal Camp junto à mata e às águas da Ilha do Bananal';
+
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [
     { title: 'Bananal Camp | Pesca esportiva na Ilha do Bananal — Temporada 2027' },
@@ -27,7 +33,14 @@ export const Route = createFileRoute('/')({
     { property: 'og:title', content: 'Bananal Camp — Temporada de Pesca 2027' },
     { property: 'og:description', content: 'Pesca esportiva, natureza e hospitalidade na Ilha do Bananal, Tocantins. Junho a outubro de 2027.' },
     { property: 'og:type', content: 'website' },
+    { property: 'og:url', content: shareUrl },
+    { property: 'og:image', content: shareImage },
+    { property: 'og:image:type', content: 'image/jpeg' },
+    { property: 'og:image:width', content: '1200' },
+    { property: 'og:image:height', content: '630' },
+    { property: 'og:image:alt', content: heroAlt },
     { name: 'twitter:card', content: 'summary_large_image' },
+    { name: 'twitter:image', content: shareImage },
   ] }),
   component: Index,
 });
@@ -118,7 +131,7 @@ function Index() {
     <header className="camp-header" id="inicio"><div className="container-camp"><a href="#inicio" aria-label="Bananal Camp — início"><img className="logo" src={assetUrl(logo)} alt="Bananal Camp" /></a><Button ref={triggerRef} variant="ghost" className="menu-trigger" aria-label="Abrir menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(true)}>MENU <Menu /></Button></div></header>
     <main ref={mainRef}>
       <section className="hero-camp" aria-label="Bananal Camp — temporada 2027">
-        <img className="hero-photo" src={assetUrl(aerial)} alt="Vista aérea do píer e dos barcos do Bananal Camp junto à mata e às águas da Ilha do Bananal" fetchPriority="high" />
+        <img className="hero-photo" src={assetUrl(aerial)} alt={heroAlt} fetchPriority="high" />
         <div className="container-camp hero-inner"><div className="eyebrow hero-coordinates"><MapPin /> -10.587418, -50.256313</div><h1>TEMPORADA 2027<br /><em>Junho a Outubro</em></h1><h2>Ilha do Bananal — Tocantins</h2><p>A maior ilha fluvial do mundo.</p><Button asChild className="camp-cta hero-cta"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">Fale pelo WhatsApp <ArrowRight /></a></Button></div>
         <div className="container-camp hero-bottom"><span>Eco pousada de pesca esportiva</span></div>
       </section>

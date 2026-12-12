@@ -536,5 +536,5 @@ figcaption { font-size: 12px; text-transform: uppercase; margin-top: 12px; color
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .section-reveal-pending:not(:focus-within):not(.reveal-preview *) { opacity: 1; }
+  .section-reveal-pending:not(:focus-within):not(.reveal-enabled *) { opacity: 1; }
 }

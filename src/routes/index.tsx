@@ -24,64 +24,26 @@ const accommodationMedia = `${import.meta.env.BASE_URL}galerias/acomodacoes/`;
 const mealsMedia = `${import.meta.env.BASE_URL}galerias/alimentacao/`;
 const boatsMedia = `${import.meta.env.BASE_URL}galerias/embarcacoes/`;
 const heroMedia = `${import.meta.env.BASE_URL}galerias/hero/`;
-const legacyExperienceGallery = [
-  { src: `${experienceMedia}IG-DajWCmhAVek.mp4`, poster: `${experienceMedia}IG-DajWCmhAVek-poster.jpg`, label: 'Pescaria nos lagos da Ilha do Bananal', video: true, previewVolume: 0.3 },
-  { src: `${experienceMedia}IG-DLySHPDNjTV-02.jpg`, label: 'Tucunaré capturado na pescaria' },
-  { src: `${experienceMedia}IG-DL0OP7LAG_U-01.jpg`, label: 'Chalé do Bananal Camp' },
-  { src: `${experienceMedia}IG-Dfj4NQTvMfV.mp4`, poster: `${experienceMedia}IG-Dfj4NQTvMfV-poster.jpg`, label: 'Vídeo sobre a experiência no Bananal Camp', video: true },
-  { src: `${experienceMedia}IG-DMDsCKJMi4w-17.jpg`, label: 'Paisagem da Ilha do Bananal' },
-  { src: `${experienceMedia}IG-DN8cZzcgBPK.mp4`, poster: `${experienceMedia}IG-DN8cZzcgBPK-poster.jpg`, label: 'Vídeo da experiência de pesca', video: true },
-  { src: `${experienceMedia}IG-DKFZy6StK9V.mp4`, poster: `${experienceMedia}IG-DKFZy6StK9V-poster.jpg`, label: 'Vídeo de pescaria na Ilha do Bananal', video: true },
-  { src: `${experienceMedia}IG-DLshEioAMCp.jpg`, label: 'Embarcação do Bananal Camp' },
-  { src: `${experienceMedia}IG-DMJS7Ycyqxs-local.mp4`, poster: `${experienceMedia}IG-DMJS7Ycyqxs-poster.jpg`, label: 'Vídeo de pesca esportiva', video: true },
-  { src: `${experienceMedia}IG-DM6MikrgUYY.jpg`, label: 'Embarcação nas águas da Ilha do Bananal' },
-  { src: `${experienceMedia}IG-DLLIQL_AVQt.jpg`, label: 'Vista da natureza na Ilha do Bananal' },
-  { src: `${experienceMedia}IG-DNf8d4jgfy6.jpg`, label: 'Refeição na pousada' },
-];
-const previousExperienceGallery = [
-  { src: `${experienceMedia}IG-DajWCmhAVek.mp4`, poster: `${experienceMedia}IG-DajWCmhAVek-poster.jpg`, label: 'Pescaria nos lagos da Ilha do Bananal', video: true, previewVolume: 0.3 },
-  { src: `${experienceMedia}IG-DK92p-KAfWj.mp4`, label: 'Vídeo da experiência no Bananal Camp', video: true },
-  { src: `${experienceMedia}IG-DL3KTVAyIb3.mp4`, label: 'Pescaria no Bananal Camp', video: true },
-  { src: `${experienceMedia}IG-Dfj4NQTvMfV.mp4`, poster: `${experienceMedia}IG-Dfj4NQTvMfV-poster.jpg`, label: 'Vídeo sobre a experiência no Bananal Camp', video: true },
-  { src: `${experienceMedia}IG-DLkI9yUAovL.mp4`, label: 'Paisagem da Ilha do Bananal', video: true },
-  { src: `${experienceMedia}IG-DN8cZzcgBPK.mp4`, poster: `${experienceMedia}IG-DN8cZzcgBPK-poster.jpg`, label: 'Vídeo da experiência de pesca', video: true },
-  { src: `${experienceMedia}IG-DKFZy6StK9V.mp4`, poster: `${experienceMedia}IG-DKFZy6StK9V-poster.jpg`, label: 'Vídeo de pescaria na Ilha do Bananal', video: true },
-  { src: `${experienceMedia}IG-C93ccBppfPU.mp4`, label: 'Natureza da Ilha do Bananal', video: true },
-  { src: `${experienceMedia}IG-DMJS7Ycyqxs-local.mp4`, poster: `${experienceMedia}IG-DMJS7Ycyqxs-poster.jpg`, label: 'Vídeo de pesca esportiva', video: true },
-  { src: `${experienceMedia}IG-DLpwM-WAxqc.mp4`, label: 'Vida no Bananal Camp', video: true },
-  { src: `${experienceMedia}IG-DcGv05NR-Yd.mp4`, label: 'Pesca esportiva no Bananal Camp', video: true },
-  { src: `${experienceMedia}IG-DK5OyylxEvj.mp4`, label: 'Rio e natureza da Ilha do Bananal', video: true },
-  { src: `${experienceMedia}IG-DKK2VPYpEuy.mp4`, label: 'Momento de pesca no Bananal Camp', video: true },
-  { src: `${experienceMedia}IG-DYb7cOBARHg.mp4`, label: 'Experiência de pesca esportiva', video: true },
-  { src: `${experienceMedia}IG-DL9-sejOvf6.mp4`, label: 'Paisagem do Bananal Camp', video: true },
-];
 const experienceGallery = [
-  { src: `${experienceMedia}IG-DajWCmhAVek.mp4`, poster: `${experienceMedia}IG-DajWCmhAVek-poster.jpg`, label: 'Pescaria nos lagos da Ilha do Bananal', video: true, previewVolume: 0.3 },
-  { src: `${experienceMedia}IG-DLkI9yUAovL.mp4`, label: 'Paisagem da Ilha do Bananal', video: true },
-  { src: `${experienceMedia}IG-DL3KTVAyIb3.mp4`, label: 'Pescaria no Bananal Camp', video: true },
-  { src: `${experienceMedia}IG-Dfj4NQTvMfV.mp4`, poster: `${experienceMedia}IG-Dfj4NQTvMfV-poster.jpg`, label: 'Vídeo sobre a experiência no Bananal Camp', video: true },
-  { src: `${experienceMedia}IG-DK92p-KAfWj.mp4`, label: 'Vídeo da experiência no Bananal Camp', video: true },
-  { src: `${experienceMedia}IG-DN8cZzcgBPK.mp4`, poster: `${experienceMedia}IG-DN8cZzcgBPK-poster.jpg`, label: 'Vídeo da experiência de pesca', video: true },
-  { src: `${experienceMedia}IG-DKFZy6StK9V.mp4`, poster: `${experienceMedia}IG-DKFZy6StK9V-poster.jpg`, label: 'Vídeo de pescaria na Ilha do Bananal', video: true },
-  { src: `${experienceMedia}IG-C93ccBppfPU.mp4`, label: 'Natureza da Ilha do Bananal', video: true },
-  { src: `${experienceMedia}IG-DMJS7Ycyqxs-local.mp4`, poster: `${experienceMedia}IG-DMJS7Ycyqxs-poster.jpg`, label: 'Vídeo de pesca esportiva', video: true },
-  { src: `${experienceMedia}IG-DLpwM-WAxqc.mp4`, label: 'Vida no Bananal Camp', video: true },
-  { src: `${experienceMedia}IG-DcGv05NR-Yd.mp4`, label: 'Pesca esportiva no Bananal Camp', video: true },
-  { src: `${experienceMedia}IG-DK5OyylxEvj.mp4`, label: 'Rio e natureza da Ilha do Bananal', video: true },
-  { src: `${experienceMedia}IG-DKK2VPYpEuy.mp4`, label: 'Momento de pesca no Bananal Camp', video: true },
-  { src: `${experienceMedia}IG-DYb7cOBARHg.mp4`, label: 'Experiência de pesca esportiva', video: true },
-  { src: `${experienceMedia}IG-DL9-sejOvf6.mp4`, label: 'Paisagem do Bananal Camp', video: true },
+  { src: `${experienceMedia}pescaria-lagos-bananalcamp-preview.mp4`, poster: `${experienceMedia}pescaria-lagos-bananalcamp-poster.jpg`, label: 'Pescaria nos lagos da Ilha do Bananal', video: true, previewVolume: 0.3 },
+  { src: `${experienceMedia}paisagem-ilha-bananal-preview.mp4`, poster: `${experienceMedia}paisagem-ilha-bananal-poster.jpg`, label: 'Paisagem da Ilha do Bananal', video: true },
+  { src: `${experienceMedia}pescaria-bananalcamp-preview.mp4`, poster: `${experienceMedia}pescaria-bananalcamp-poster.jpg`, label: 'Pescaria no Bananal Camp', video: true },
+  { src: `${experienceMedia}experiencia-pousada-bananalcamp-preview.mp4`, poster: `${experienceMedia}experiencia-pousada-bananalcamp-poster.jpg`, label: 'Experiência no Bananal Camp', video: true },
+  { src: `${experienceMedia}experiencia-pesca-bananalcamp-preview.mp4`, poster: `${experienceMedia}experiencia-pesca-bananalcamp-poster.jpg`, label: 'Experiência de pesca no Bananal Camp', video: true },
+  { src: `${experienceMedia}pesca-ilha-bananal.mp4`, poster: `${experienceMedia}pesca-ilha-bananal-poster.jpg`, label: 'Pesca na Ilha do Bananal', video: true },
+  { src: `${experienceMedia}pescaria-ilha-bananal.mp4`, poster: `${experienceMedia}pescaria-ilha-bananal-poster.jpg`, label: 'Pescaria na Ilha do Bananal', video: true },
+  { src: `${experienceMedia}natureza-ilha-bananal.mp4`, poster: `${experienceMedia}natureza-ilha-bananal-poster.jpg`, label: 'Natureza da Ilha do Bananal', video: true },
+  { src: `${experienceMedia}IG-DMJS7Ycyqxs.mp4`, poster: `${experienceMedia}IG-DMJS7Ycyqxs-poster.jpg`, label: 'Pesca esportiva no Bananal Camp', video: true },
+  { src: `${experienceMedia}vida-pousada-bananalcamp.mp4`, poster: `${experienceMedia}vida-pousada-bananalcamp-poster.jpg`, label: 'Vida no Bananal Camp', video: true },
+  { src: `${experienceMedia}pesca-esportiva-bananalcamp.mp4`, poster: `${experienceMedia}pesca-esportiva-bananalcamp-poster.jpg`, label: 'Pesca esportiva no Bananal Camp', video: true },
+  { src: `${experienceMedia}rio-natureza-ilha-bananal-preview.mp4`, poster: `${experienceMedia}rio-natureza-ilha-bananal-poster.jpg`, label: 'Rio e natureza da Ilha do Bananal', video: true },
+  { src: `${experienceMedia}momentos-pescaria-bananalcamp.mp4`, poster: `${experienceMedia}momentos-pescaria-bananalcamp-poster.jpg`, label: 'Momentos de pescaria no Bananal Camp', video: true },
+  { src: `${experienceMedia}experiencia-pesca-esportiva-bananalcamp.mp4`, poster: `${experienceMedia}experiencia-pesca-esportiva-bananalcamp-poster.jpg`, label: 'Experiência de pesca esportiva', video: true },
+  { src: `${experienceMedia}paisagem-bananalcamp-preview.mp4`, poster: `${experienceMedia}paisagem-bananalcamp-poster.jpg`, label: 'Paisagem do Bananal Camp', video: true },
 ];
-const accommodationGallery = [
-  { src: `${accommodationMedia}IG-DLDvXKYgPrW.mp4`, label: 'Vídeo das acomodações', video: true },
-  { src: `${accommodationMedia}IG-DMDsCKJMi4w-08.jpg`, label: 'Acomodação do Bananal Camp' },
-  { src: `${accommodationMedia}IG-DL0OP7LAG_U-02.jpg`, label: 'Chalé do Bananal Camp' },
-  { src: `${accommodationMedia}IG-DL0OP7LAG_U-03.jpg`, label: 'Interior do chalé' },
-  { src: `${accommodationMedia}IG-DL0OP7LAG_U-04.jpg`, label: 'Detalhes da acomodação' },
-  { src: `${accommodationMedia}IG-DLTYYZbAzLy.jpg`, label: 'Banheiro do chalé' },
-];
-const mealsGallery = [{ src: `${mealsMedia}IG-DLa5jYUgApv.mp4`, label: 'Vídeo da alimentação no Bananal Camp', video: true }];
-const boatsGallery = [{ src: `${boatsMedia}IG-DfIUSI6plm3.mp4`, label: 'Vídeo das embarcações do Bananal Camp', video: true }];
+const accommodationGallery = [{ src: `${accommodationMedia}chale-pousada-bananalcamp-preview.mp4`, poster: `${accommodationMedia}chale-pousada-bananalcamp-poster.jpg`, label: 'Chalé da pousada Bananal Camp', video: true }];
+const mealsGallery = [{ src: `${mealsMedia}refeicoes-bananalcamp-preview.mp4`, poster: `${mealsMedia}refeicoes-bananalcamp-poster.jpg`, label: 'Refeições no Bananal Camp', video: true }];
+const boatsGallery = [{ src: `${boatsMedia}embarcacoes-bananalcamp-preview.mp4`, poster: `${boatsMedia}embarcacoes-bananalcamp-poster.jpg`, label: 'Embarcações do Bananal Camp', video: true }];
 
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [
@@ -128,10 +90,6 @@ const revealContent = [
   '.booking-heading > p', '.months', '.weeks', '.booking-bottom', '.booking-fine',
 ].join(', ');
 
-function isLocalPreview() {
-  return import.meta.env.DEV && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname);
-}
-
 function TikTokIcon() {
   return (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -170,8 +128,6 @@ function Index() {
     const main = mainRef.current;
     if (!main) return;
 
-    const localPreview = isLocalPreview();
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const stories = main.querySelectorAll<HTMLElement>('.photo-story');
     let scroll: Lenis | undefined;
 
@@ -192,10 +148,6 @@ function Index() {
     }
 
     function configureMotion() {
-      if (reducedMotion.matches && !localPreview) {
-        stopMotion();
-        return;
-      }
       if (scroll) return;
 
       scroll = new Lenis({
@@ -210,9 +162,7 @@ function Index() {
     }
 
     configureMotion();
-    reducedMotion.addEventListener('change', configureMotion);
     return () => {
-      reducedMotion.removeEventListener('change', configureMotion);
       stopMotion();
     };
   }, []);
@@ -221,10 +171,7 @@ function Index() {
     const main = mainRef.current;
     if (!main || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
 
-    const localPreview = isLocalPreview();
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (!localPreview && reducedMotion.matches) return;
-    if (localPreview) main.classList.add('reveal-preview');
+    main.classList.add('reveal-enabled');
 
     const sections = main.querySelectorAll(':scope > .section-camp:not(#levar), #levar > .packing-layout, #guias');
     const delays = new Map<Element, number>();
@@ -246,7 +193,7 @@ function Index() {
 
         if (!target.classList.contains('section-reveal-pending')) continue;
         target.classList.remove('section-reveal-pending');
-        if ((localPreview || !reducedMotion.matches) && !target.matches(':focus-within')) {
+        if (!target.matches(':focus-within')) {
           const animation = target.animate(
             [{ opacity: 0, translate: '0 50px' }, { opacity: 1, translate: '0 0' }],
             { duration: 850, easing: 'ease-out', delay: delays.get(target), fill: 'backwards' },
@@ -272,7 +219,7 @@ function Index() {
       });
     });
     return () => {
-      main.classList.remove('reveal-preview');
+      main.classList.remove('reveal-enabled');
       observer.disconnect();
       delays.forEach((_, item) => item.classList.remove('section-reveal-pending'));
       animations.forEach(animation => animation.cancel());
@@ -314,8 +261,8 @@ function Index() {
     <header className="camp-header" id="inicio"><div className="container-camp"><a href="#inicio" aria-label="Bananal Camp — início"><img className="logo" src={assetUrl(logo)} alt="Bananal Camp" /></a><Button ref={triggerRef} variant="ghost" className="menu-trigger" aria-label="Abrir menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(true)}>MENU <Menu /></Button></div></header>
     <main ref={mainRef}>
       <section className="hero-camp" aria-label="Bananal Camp — temporada 2027">
-        <video className="hero-photo hero-video hero-video-desktop" src={`${heroMedia}video-hero-720p.mp4`} autoPlay muted loop playsInline preload="auto" aria-label={heroAlt} />
-        <video className="hero-photo hero-video hero-video-mobile" src={`${heroMedia}video-hero-480p.mp4`} autoPlay muted loop playsInline preload="auto" aria-label={heroAlt} />
+        <video className="hero-photo hero-video hero-video-desktop" src={`${heroMedia}video-hero-720p.mp4`} poster={`${heroMedia}video-hero-720p-poster.jpg`} autoPlay muted loop playsInline preload="auto" aria-label={heroAlt} />
+        <video className="hero-photo hero-video hero-video-mobile" src={`${heroMedia}video-hero-480p.mp4`} poster={`${heroMedia}video-hero-480p-poster.jpg`} autoPlay muted loop playsInline preload="auto" aria-label={heroAlt} />
         <div className="container-camp hero-inner"><div className="eyebrow hero-coordinates"><MapPin /> -10.587418, -50.256313</div><h1>TEMPORADA 2027<br /><em>Aberta (Junho a Outubro)</em></h1><h2>Ilha do Bananal — Tocantins</h2><p>A maior ilha fluvial do mundo.</p><Button asChild className="camp-cta hero-cta"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">Fale pelo WhatsApp <ArrowRight /></a></Button></div>
         <div className="container-camp hero-bottom"><span>Eco pousada de pesca esportiva</span></div>
       </section>

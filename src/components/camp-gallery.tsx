@@ -2,12 +2,13 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { ChevronLeft, ChevronRight, Maximize, Play, Volume2, VolumeX, X } from 'lucide-react';
 import { closeOnBackdropClick } from '@/lib/dialog';
 
-type GalleryItem = { src: string; label: string; video?: boolean; poster?: string; previewVolume?: number };
+type GalleryItem = { src: string; previewSrc?: string; label: string; video?: boolean; poster?: string; previewVolume?: number };
 
 function PreviewVideo({ item, suspended, onExpand }: { item: GalleryItem; suspended: boolean; onExpand: (trigger: HTMLButtonElement) => void }) {
   const video = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(true);
   const [visible, setVisible] = useState(false);
+  const [loaded, setLoaded] = useState(false);
   const { previewVolume } = item;
   const preferredMute = useRef(true);
   const canPlay = visible && !suspended;
@@ -16,14 +17,22 @@ function PreviewVideo({ item, suspended, onExpand }: { item: GalleryItem; suspen
     const element = video.current;
     if (!element) return;
 
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.intersectionRatio >= 0.25), { threshold: 0.25 });
+    const observer = new IntersectionObserver(([entry]) => {
+      const inView = entry.intersectionRatio >= 0.25;
+      setVisible(inView);
+      if (inView) setLoaded(true);
+    }, { threshold: 0.25 });
     observer.observe(element);
     return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
     const element = video.current;
-    if (!element || !canPlay) return;
+    if (!element) return;
+    if (!canPlay) {
+      element.pause();
+      return;
+    }
 
     let cancelled = false;
     if (previewVolume !== undefined) element.volume = previewVolume;
@@ -39,7 +48,7 @@ function PreviewVideo({ item, suspended, onExpand }: { item: GalleryItem; suspen
 
   return <>
     <button className="camp-gallery-tile-trigger" type="button" aria-label={`Expandir: ${item.label}`} onClick={event => onExpand(event.currentTarget)}>
-      <video ref={video} src={canPlay ? item.src : undefined} poster={item.poster} muted loop playsInline preload="metadata" onVolumeChange={event => setMuted(event.currentTarget.muted)} />
+      <video ref={video} src={loaded ? (item.previewSrc ?? item.src) : undefined} poster={item.poster} muted loop playsInline preload="none" onVolumeChange={event => setMuted(event.currentTarget.muted)} />
     </button>
     <button className="camp-gallery-sound" type="button" aria-label={muted ? 'Ativar som do vídeo' : 'Silenciar vídeo'} onClick={() => {
       const element = video.current;

@@ -4,6 +4,7 @@ import Lenis from 'lenis';
 import { ArrowRight, ArrowUp, Menu, X, MapPin, Check, Minus, BedDouble, Wind, ShowerHead, Sun, Bug, Shirt, Backpack, Fish, Droplets, CalendarDays, Instagram, Facebook, Youtube } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { CampGallery } from '@/components/camp-gallery';
+import { CampVideo } from '@/components/camp-video';
 import { announcement, months, weeks, consultationMessage, whatsappUrl, shouldShowAnnouncement, schedule } from '@/lib/camp';
 import { CampSpecies } from '@/components/camp-species';
 import logo from '@/assets/logo-bananal-camp.png.asset.json';
@@ -267,8 +268,8 @@ function Index() {
     <header className="camp-header" id="inicio"><div className="container-camp"><a href="#inicio" aria-label="Bananal Camp — início"><img className="logo" src={assetUrl(logo)} alt="Bananal Camp" /></a><Button ref={triggerRef} variant="ghost" className="menu-trigger" aria-label="Abrir menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(true)}>MENU <Menu /></Button></div></header>
     <main ref={mainRef}>
       <section className="hero-camp" aria-label="Bananal Camp — temporada 2027">
-        <video className="hero-photo hero-video hero-video-desktop" src={`${heroMedia}video-hero-720p.mp4`} poster={`${heroMedia}video-hero-720p-poster.jpg`} autoPlay muted loop playsInline preload="auto" aria-label={heroAlt} />
-        <video className="hero-photo hero-video hero-video-mobile" src={`${heroMedia}video-hero-480p.mp4`} poster={`${heroMedia}video-hero-480p-poster.jpg`} autoPlay muted loop playsInline preload="auto" aria-label={heroAlt} />
+        <CampVideo className="hero-photo hero-video hero-video-desktop" src={`${heroMedia}video-hero-720p.mp4`} poster={`${heroMedia}video-hero-720p-poster.jpg`} autoPlay muted loop playsInline preload="auto" aria-label={heroAlt} />
+        <CampVideo className="hero-photo hero-video hero-video-mobile" src={`${heroMedia}video-hero-480p.mp4`} poster={`${heroMedia}video-hero-480p-poster.jpg`} autoPlay muted loop playsInline preload="auto" aria-label={heroAlt} />
         <div className="container-camp hero-inner"><div className="eyebrow hero-coordinates"><MapPin /> -10.587418, -50.256313</div><h1>TEMPORADA 2027<br /><em>Aberta (Junho a Outubro)</em></h1><h2>Ilha do Bananal — Tocantins</h2><p>A maior ilha fluvial do mundo.</p><Button asChild className="camp-cta hero-cta"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">Fale pelo WhatsApp <ArrowRight /></a></Button></div>
         <div className="container-camp hero-bottom"><span>Eco pousada de pesca esportiva</span></div>
       </section>

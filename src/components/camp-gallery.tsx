@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { ChevronLeft, ChevronRight, Maximize, Play, Volume2, VolumeX, X } from 'lucide-react';
 import { closeOnBackdropClick } from '@/lib/dialog';
+import { CampVideo } from '@/components/camp-video';
 
 type GalleryItem = { src: string; previewSrc?: string; label: string; video?: boolean; poster?: string; previewVolume?: number };
 
@@ -48,7 +49,7 @@ function PreviewVideo({ item, suspended, onExpand }: { item: GalleryItem; suspen
 
   return <>
     <button className="camp-gallery-tile-trigger" type="button" aria-label={`Expandir: ${item.label}`} onClick={event => onExpand(event.currentTarget)}>
-      <video ref={video} src={loaded ? (item.previewSrc ?? item.src) : undefined} poster={item.poster} muted loop playsInline preload="none" onVolumeChange={event => setMuted(event.currentTarget.muted)} />
+      <CampVideo videoRef={video} src={loaded ? (item.previewSrc ?? item.src) : undefined} poster={item.poster} muted loop playsInline preload="none" onVolumeChange={event => setMuted(event.currentTarget.muted)} />
     </button>
     <button className="camp-gallery-sound" type="button" aria-label={muted ? 'Ativar som do vídeo' : 'Silenciar vídeo'} onClick={() => {
       const element = video.current;
@@ -204,7 +205,7 @@ export function CampGallery({ label, items }: { label: string; items: GalleryIte
             } as CSSProperties}>
               {slides.map(({ relative, item }) => <div key={relative} className="camp-gallery-slide" aria-hidden={relative !== 0}>
                 {item?.video ? (
-                  relative === 0 ? <video key={item.src} src={item.src} poster={item.poster} aria-label={item.label} autoPlay playsInline controls onLoadedMetadata={event => {
+                  relative === 0 ? <CampVideo key={item.src} src={item.src} poster={item.poster} aria-label={item.label} autoPlay playsInline controls onLoadedMetadata={event => {
                     if (item.previewVolume !== undefined) event.currentTarget.volume = item.previewVolume;
                   }} />
                     : item.poster ? <img src={item.poster} alt="" /> : <Play aria-hidden="true" />

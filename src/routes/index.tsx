@@ -17,7 +17,10 @@ function assetUrl(asset: { project_id: string; url: string }) {
 const shareUrl = import.meta.env.MODE === 'pages'
   ? 'https://clementonistudio.github.io/bananal-camp-experience/'
   : 'https://www.bananalcamp.com.br/';
-const shareImage = `${shareUrl}hero-compartilhamento.jpg`;
+const shareImage = `${shareUrl}pesca-bananalcamp-temporada-2027.jpg`;
+const shareTitle = 'Eco Pousada Bananal Camp - Temporada de Pesca 2027 Aberta';
+const shareDescription = 'De junho a outubro, desfrute de uma aventura única de pesca na maior ilha fluvial do mundo!';
+const shareImageAlt = 'Pescador sorrindo com um tucunaré no Bananal Camp';
 const heroAlt = 'Vista aérea do píer e dos barcos do Bananal Camp junto à mata e às águas da Ilha do Bananal';
 const experienceMedia = `${import.meta.env.BASE_URL}galerias/experiencia/`;
 const accommodationMedia = `${import.meta.env.BASE_URL}galerias/acomodacoes/`;
@@ -49,17 +52,20 @@ export const Route = createFileRoute('/')({
   head: () => ({ meta: [
     { title: 'Bananal Camp | Pesca esportiva na Ilha do Bananal — Temporada 2027' },
     { name: 'description', content: 'Viva 4 dias de pesca e 5 noites no Bananal Camp, na Ilha do Bananal, Tocantins. Conheça a eco pousada e consulte a temporada de junho a outubro de 2027.' },
-    { property: 'og:title', content: 'Bananal Camp — Temporada de Pesca 2027' },
-    { property: 'og:description', content: 'Pesca esportiva, natureza e hospitalidade na Ilha do Bananal, Tocantins. Junho a outubro de 2027.' },
+    { property: 'og:title', content: shareTitle },
+    { property: 'og:description', content: shareDescription },
     { property: 'og:type', content: 'website' },
     { property: 'og:url', content: shareUrl },
     { property: 'og:image', content: shareImage },
     { property: 'og:image:type', content: 'image/jpeg' },
     { property: 'og:image:width', content: '1200' },
     { property: 'og:image:height', content: '630' },
-    { property: 'og:image:alt', content: heroAlt },
+    { property: 'og:image:alt', content: shareImageAlt },
     { name: 'twitter:card', content: 'summary_large_image' },
+    { name: 'twitter:title', content: shareTitle },
+    { name: 'twitter:description', content: shareDescription },
     { name: 'twitter:image', content: shareImage },
+    { name: 'twitter:image:alt', content: shareImageAlt },
   ] }),
   component: Index,
 });

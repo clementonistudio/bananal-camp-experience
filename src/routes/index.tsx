@@ -1,3 +1,5 @@
+import { useTranslation, LanguageProvider, weekLabel } from '@/lib/language';
+import { LanguageSelector } from '@/components/language-selector';
 import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
@@ -5,6 +7,8 @@ import { ArrowRight, ArrowUp, Menu, X, MapPin, Check, Minus, BedDouble, Wind, Sh
 import { Button } from '@/components/ui/button';
 import { CampGallery } from '@/components/camp-gallery';
 import { CampVideo } from '@/components/camp-video';
+import { CampMap } from '@/components/camp-map';
+import { CatchReleaseIcon } from '@/components/catch-release-icon';
 import { announcement, months, weeks, consultationMessage, whatsappUrl, shouldShowAnnouncement, schedule } from '@/lib/camp';
 import { CampSpecies } from '@/components/camp-species';
 import logo from '@/assets/logo-bananal-camp.png.asset.json';
@@ -45,9 +49,9 @@ const experienceGallery = [
   { src: `${experienceMedia}experiencia-pesca-esportiva-bananalcamp.mp4`, poster: `${experienceMedia}experiencia-pesca-esportiva-bananalcamp-poster.jpg`, label: 'Experiência de pesca esportiva', video: true },
   { src: `${experienceMedia}paisagem-bananalcamp-preview.mp4`, poster: `${experienceMedia}paisagem-bananalcamp-poster.jpg`, label: 'Paisagem do Bananal Camp', video: true },
 ];
-const accommodationGallery = [{ src: `${accommodationMedia}chale-pousada-bananalcamp-preview.mp4`, poster: `${accommodationMedia}chale-pousada-bananalcamp-poster.jpg`, label: 'Chalé da pousada Bananal Camp', video: true }];
-const mealsGallery = [{ src: `${mealsMedia}refeicoes-bananalcamp-preview.mp4`, poster: `${mealsMedia}refeicoes-bananalcamp-poster.jpg`, label: 'Refeições no Bananal Camp', video: true }];
-const boatsGallery = [{ src: `${boatsMedia}embarcacoes-bananalcamp-preview.mp4`, poster: `${boatsMedia}embarcacoes-bananalcamp-poster.jpg`, label: 'Embarcações do Bananal Camp', video: true }];
+const accommodationGallery = [{ src: `${accommodationMedia}chale-pousada-bananalcamp-preview-v2.mp4`, poster: `${accommodationMedia}chale-pousada-bananalcamp-poster.jpg`, label: 'Chalé da pousada Bananal Camp', video: true }];
+const mealsGallery = [{ src: `${mealsMedia}refeicoes-bananalcamp-preview-v2.mp4`, poster: `${mealsMedia}refeicoes-bananalcamp-poster.jpg`, label: 'Refeições no Bananal Camp', video: true }];
+const boatsGallery = [{ src: `${boatsMedia}embarcacoes-bananalcamp-preview-v4.mp4`, poster: `${boatsMedia}embarcacoes-bananalcamp-poster.jpg`, label: 'Embarcações do Bananal Camp', video: true }];
 
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [
@@ -68,7 +72,7 @@ export const Route = createFileRoute('/')({
     { name: 'twitter:image', content: shareImage },
     { name: 'twitter:image:alt', content: shareImageAlt },
   ] }),
-  component: Index,
+  component: CampPage,
 });
 
 const navigation = [ ['experiencia', 'A experiência'], ['localizacao', 'Localização'], ['especies', 'Espécies'], ['pousada', 'A pousada'], ['refeicoes', 'Refeições'], ['embarcacoes', 'Embarcações'], ['levar', 'O que levar'], ['guias', 'Guias locais'], ['pacote', 'O pacote'], ['datas', 'Consulte datas'] ] as const;
@@ -113,11 +117,14 @@ function WhatsAppIcon() {
   );
 }
 
+function CampPage() { return <LanguageProvider><Index /></LanguageProvider>; }
+
 function Index() {
+  const { t, language } = useTranslation();
   const packageCta = (
     <Button asChild className="camp-cta">
-      <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
-        Consulte datas pelo WhatsApp <ArrowRight />
+      <a href={whatsappUrl(t("Olá, gostaria de saber mais sobre as datas de pesca esportiva de 2027!"))} target="_blank" rel="noopener noreferrer">
+        {t("Consulte datas pelo WhatsApp")}<ArrowRight />
       </a>
     </Button>
   );
@@ -126,7 +133,9 @@ function Index() {
   const [showTop, setShowTop] = useState(false);
   const [month, setMonth] = useState<string>('Junho');
   const [week, setWeek] = useState<number | null>(null);
-  const bookingMessage = week === null ? null : consultationMessage(month, week);
+  const bookingMessage = week === null ? null : language === 'BR' ? consultationMessage(month, week) : language === 'EN'
+    ? `Hello! I'm interested in week ${week} of ${t(month)} 2027 at Bananal Camp. Could you confirm availability and send me the package details?`
+    : `¡Hola! Me interesa la semana ${week} de ${t(month).toLowerCase()} de 2027 en Bananal Camp. ¿Podrían confirmar la disponibilidad y enviarme los detalles del paquete?`;
   const menuRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const mainRef = useRef<HTMLElement>(null);
@@ -203,7 +212,7 @@ function Index() {
         if (!target.matches(':focus-within')) {
           const animation = target.animate(
             [{ opacity: 0, translate: '0 50px' }, { opacity: 1, translate: '0 0' }],
-            { duration: 850, easing: 'ease-out', delay: delays.get(target), fill: 'backwards' },
+            { duration: 850, easing: 'ease-out', delay: delays.get(target) ?? 0, fill: 'backwards' },
           );
           animations.set(target, animation);
           animation.onfinish = () => {
@@ -264,73 +273,82 @@ function Index() {
   }
 
   return <>
-    {showNotice && <div className="announcement"><p>{announcement.text}{' '}<a href="#datas">Clique aqui</a>.</p><Button variant="ghost" size="icon" className="announcement-close" onClick={closeNotice} aria-label="Fechar aviso"><X /></Button></div>}
-    <header className="camp-header" id="inicio"><div className="container-camp"><a href="#inicio" aria-label="Bananal Camp — início"><img className="logo" src={assetUrl(logo)} alt="Bananal Camp" /></a><Button ref={triggerRef} variant="ghost" className="menu-trigger" aria-label="Abrir menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(true)}>MENU <Menu /></Button></div></header>
+    {showNotice && <div className="announcement"><p>{t(announcement.text)}{' '}<a href="#datas">{t("Clique aqui")}</a>{t(".")}</p><Button variant="ghost" size="icon" className="announcement-close" onClick={closeNotice} aria-label={t("Fechar aviso")}><X /></Button></div>}
+    <header className="camp-header" id="inicio"><div className="container-camp"><a href="#inicio" aria-label={t("Bananal Camp — início")}><img className="logo" src={assetUrl(logo)} alt={t("Bananal Camp")} /></a><div className="header-actions"><LanguageSelector /><Button ref={triggerRef} variant="ghost" className="menu-trigger" aria-label={t("Abrir menu")} aria-expanded={menuOpen} onClick={() => setMenuOpen(true)}>{t("MENU ")}<Menu /></Button></div></div></header>
     <main ref={mainRef}>
-      <section className="hero-camp" aria-label="Bananal Camp — temporada 2027">
-        <CampVideo className="hero-photo hero-video hero-video-desktop" src={`${heroMedia}video-hero-720p.mp4`} poster={`${heroMedia}video-hero-720p-poster.jpg`} autoPlay muted loop playsInline preload="auto" aria-label={heroAlt} />
-        <CampVideo className="hero-photo hero-video hero-video-mobile" src={`${heroMedia}video-hero-480p.mp4`} poster={`${heroMedia}video-hero-480p-poster.jpg`} autoPlay muted loop playsInline preload="auto" aria-label={heroAlt} />
-        <div className="container-camp hero-inner"><div className="eyebrow hero-coordinates"><MapPin /> -10.587418, -50.256313</div><h1>TEMPORADA 2027<br /><em>Aberta (Junho a Outubro)</em></h1><h2>Ilha do Bananal — Tocantins</h2><p>A maior ilha fluvial do mundo.</p><Button asChild className="camp-cta hero-cta"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">Fale pelo WhatsApp <ArrowRight /></a></Button></div>
-        <div className="container-camp hero-bottom"><span>Eco pousada de pesca esportiva</span></div>
+      <section className="hero-camp" aria-label={t("Bananal Camp — temporada 2027")}>
+        <CampVideo className="hero-photo hero-video hero-video-desktop" src={`${heroMedia}video-hero-720p-v12.mp4`} poster={`${heroMedia}video-hero-720p-poster.jpg`} autoPlay muted loop playsInline preload="auto" aria-label={t(heroAlt)} />
+        <CampVideo className="hero-photo hero-video hero-video-mobile" src={`${heroMedia}video-hero-480p-v12.mp4`} poster={`${heroMedia}video-hero-480p-poster.jpg`} autoPlay muted loop playsInline preload="auto" aria-label={t(heroAlt)} />
+        <div className="container-camp hero-inner"><div className="eyebrow hero-coordinates"><MapPin /> {t(" -10.587418, -50.256313")}</div><h1>{t("TEMPORADA 2027")}<br /><em>{t("Reservas abertas (Junho a Outubro)")}</em></h1><h2>{t("Ilha do Bananal — Tocantins")}</h2><p>{t("A maior ilha fluvial do mundo.")}</p><Button asChild className="camp-cta hero-cta"><a href={whatsappUrl(language === 'BR' ? undefined : t("Olá, gostaria de saber mais sobre as datas de pesca esportiva de 2027!"))} target="_blank" rel="noopener noreferrer">{t("Fale pelo WhatsApp ")}<ArrowRight /></a></Button></div>
+
       </section>
 
       <section id="experiencia" className="section-camp container-camp">
-        <div className="editorial-intro"><div><div className="eyebrow section-eyebrow">Bem-vindo ao Bananal Camp</div><h2 className="section-title">O extraordinário<br />está na <em>natureza.</em></h2></div><div className="editorial-copy"><p>Há lugares onde o tempo passa diferente. Na Ilha do Bananal, os dias começam junto às águas, seguem entre arremessos e terminam com a tranquilidade de estar longe da rotina.</p><p>Pesca esportiva, hospitalidade e uma conexão genuína com a maior ilha fluvial do mundo. <em>Esse é o Bananal Camp.</em></p></div></div>
-        <CampGallery label="Galeria da experiência" items={experienceGallery} />
+        <div className="editorial-intro"><div><div className="eyebrow section-eyebrow">{t("Bem-vindo ao Bananal Camp")}</div><h2 className="section-title">{t("O extraordinário")}<br />{t("está na ")}<em>{t("natureza.")}</em></h2></div><div className="editorial-copy"><p>{t("Há lugares onde o tempo passa diferente. Na Ilha do Bananal, os dias começam junto às águas, seguem entre arremessos e terminam com a tranquilidade de estar longe da rotina.")}</p><p>{t("Pesca esportiva, hospitalidade e uma conexão genuína com a maior ilha fluvial do mundo. ")}<em>{t("Esse é o Bananal Camp.")}</em></p></div></div>
+        <CampGallery label={t("Galeria da experiência")} items={experienceGallery} />
       </section>
 
-      <section id="localizacao" className="section-camp section-rule location-section"><div className="container-camp location-grid"><div className="location-map"><img className="location-illustration" src={`${import.meta.env.BASE_URL}mapa-bananal-panorama.png`} alt="Mapa ilustrativo com o contorno de Tocantins, a Ilha do Bananal e o marcador amarelo do Bananal Camp" loading="lazy" /><span className="map-coordinate">Mapa ilustrativo · -10.587418, -50.256313</span></div><div className="location-copy"><div className="eyebrow section-eyebrow">Um destino singular</div><h2 className="section-title">No coração<br />da <em>Ilha do Bananal.</em></h2><div className="editorial-copy mt-6"><p>Em Tocantins, entre águas e mata, a viagem já faz parte da experiência.</p><p>São aproximadamente <strong>285 km desde Palmas</strong>: cerca de 200 km até Lagoa da Confusão e mais 85 km até o destino, incluindo 40 km de estrada de terra.</p></div><div className="route-stops"><span>Palmas<small>Ponto de partida</small></span><ArrowRight /><span>Lagoa da Confusão<small>≈ 200 km</small></span><ArrowRight /><span>Bananal Camp<small>+ 85 km</small></span></div><a className="text-link location-maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=-10.587418%2C-50.256313" target="_blank" rel="noopener noreferrer"><MapPin aria-hidden="true" /> Veja no Google Maps</a></div></div></section>
+      <section id="localizacao" className="section-camp section-rule location-section"><div className="container-camp location-grid"><div className="location-map"><CampMap /></div><div className="location-copy"><div className="eyebrow section-eyebrow">{t("Um destino singular")}</div><h2 className="section-title">{t("No coração")}<br />{t("da ")}<em>{t("Ilha do Bananal.")}</em></h2><div className="editorial-copy mt-6"><p>{t("Em Tocantins, entre águas e mata, a viagem já faz parte da experiência.")}</p><p>{t("São aproximadamente ")}<strong>{t("285 km desde Palmas")}</strong>{t(": cerca de 200 km até Lagoa da Confusão, 45 km até a Barreira da Cruz, atravessia de balsa pelo rio Javaés, e mais 40 km de estrada de terra até a Eco Pousada Bananal Camp.")}</p></div><div className="route-stops"><span>{t("Palmas")}<br />{t("Tocantins")}<small>{t("Ponto de partida")}</small></span><ArrowRight /><span>{t("Lagoa da")}<br />{t("Confusão")}<small>{t("≈ 200 km")}</small></span><ArrowRight /><span>{t("Barreira")}<br />{t("da Cruz")}<small>{t("≈ 45 km")}</small></span><ArrowRight /><span>{t("Travessia")}<br />{t("de balsa")}<small>{t("Rio Javaés")}</small></span><ArrowRight /><span>{t("Bananal")}<br />{t("Camp")}<small>{t("≈ 40 km de terra")}</small></span></div><a className="text-link location-maps-link" href="https://maps.app.goo.gl/dNzJYbsxk3c4mnqk7" target="_blank" rel="noopener noreferrer"><MapPin aria-hidden="true" /> {t(" Veja no Google Maps")}</a></div></div></section>
 
       <section id="especies" className="section-camp section-rule container-camp"><CampSpecies /></section>
 
-      <section id="pousada" className="section-camp stay-band"><div className="container-camp photo-story reverse"><div><div className="eyebrow section-eyebrow">Seu refúgio entre pescarias</div><h2 className="section-title">Rústica na essência.<br /><em>Acolhedora por natureza.</em></h2><div className="editorial-copy"><p>Depois de um dia nas águas, é hora de descansar. Os chalés de madeira aproximam você do ambiente natural, com o conforto que faz diferença na sua estadia.</p><div className="amenities"><span><BedDouble /> Cama box</span><span><Wind /> Ar-condicionado</span><span><ShowerHead /> Chuveiro elétrico</span></div></div></div><div className="accommodation-gallery"><CampGallery label="Vídeo das acomodações" items={[accommodationGallery[0]]} /></div></div></section>
+      <section id="pousada" className="section-camp stay-band"><div className="container-camp photo-story reverse"><div><div className="eyebrow section-eyebrow">{t("Seu refúgio entre pescarias")}</div><h2 className="section-title">{t("Rústica na essência.")}<br /><em>{t("Acolhedora por natureza.")}</em></h2><div className="editorial-copy"><p>{t("Depois de um dia nas águas, é hora de descansar. Os chalés de madeira aproximam você do ambiente natural, com o conforto que faz diferença na sua estadia.")}</p><div className="amenities"><span><BedDouble /> {t(" Cama box")}</span><span><Wind /> {t(" Ar-condicionado")}</span><span><ShowerHead /> {t(" Chuveiro elétrico")}</span></div></div></div><div className="accommodation-gallery"><CampGallery label={t("Vídeo das acomodações")} items={accommodationGallery} /></div></div></section>
 
-      <section id="refeicoes" className="section-camp container-camp"><div className="photo-story"><div className="accommodation-gallery"><CampGallery label="Vídeo da alimentação" items={mealsGallery} /></div><div><div className="eyebrow section-eyebrow">À mesa, como em casa</div><h2 className="section-title">Sabores que<br /><em>também acolhem.</em></h2><div className="editorial-copy"><p>Uma pausa para compartilhar as histórias do dia e aproveitar a hospitalidade da pousada.</p><p><strong>Café da manhã, almoço e jantar</strong> estão incluídos no pacote. Da primeira refeição à última conversa à mesa, você só precisa aproveitar.</p></div></div></div></section>
+      <section id="refeicoes" className="section-camp container-camp"><div className="photo-story"><div className="accommodation-gallery"><CampGallery label={t("Vídeo da alimentação")} items={mealsGallery} /></div><div><div className="eyebrow section-eyebrow">{t("À mesa, como em casa")}</div><h2 className="section-title">{t("Sabores regionais que")}<br /><em>{t("também acolhem.")}</em></h2><div className="editorial-copy"><p>{t("Uma pausa para compartilhar as histórias do dia e aproveitar a hospitalidade da pousada.")}</p><p><strong>{t("Café da manhã, almoço e jantar")}</strong> {t(" com ")}<strong>{t("pratos típicos regionais")}</strong> {t(" estão incluídos no pacote. Da primeira refeição à última conversa à mesa, você só precisa aproveitar.")}</p></div></div></div></section>
 
-      <section id="embarcacoes" className="section-camp section-rule boats-band"><div className="container-camp photo-story reverse"><div><div className="eyebrow section-eyebrow">Prontos para o próximo arremesso</div><h2 className="section-title">O rio é o caminho.<br /><em>A pesca, o destino.</em></h2><div className="editorial-copy"><p>Barcos plataformados com motor, bancos giratórios e espaço para a pescaria. A plataforma proporciona estabilidade e conforto durante o dia nas águas.</p><p>Combustível e acompanhamento dos guias locais já fazem parte do seu pacote.</p></div></div><div className="accommodation-gallery"><CampGallery label="Vídeo das embarcações" items={boatsGallery} /></div></div></section>
+      <section id="embarcacoes" className="section-camp section-rule boats-band"><div className="container-camp photo-story reverse"><div><div className="eyebrow section-eyebrow">{t("Prontos para o próximo arremesso")}</div><h2 className="section-title">{t("CADA GRANDE PESCARIA")}<br /><em><strong>{t("COMEÇA A BORDO.")}</strong></em></h2><div className="editorial-copy"><p>{t("Barcos plataformados com motor de popa 18 HP, oferecendo mais espaço para pescaria, bancos giratórios e motor elétrico. A plataforma proporciona estabilidade e conforto durante o dia nas águas.")}</p><p>{t("Combustível e acompanhamento dos guias locais já fazem parte do seu pacote.")}</p></div></div><div className="accommodation-gallery"><CampGallery label={t("Vídeo das embarcações")} items={boatsGallery} /></div></div></section>
 
-      <section id="levar" className="section-camp section-rule container-camp"><div className="packing-layout"><div><div className="eyebrow section-eyebrow">Na sua bagagem</div><h2 className="section-title">Leve o essencial.<br /><em>Volte com histórias.</em></h2><p className="editorial-copy mt-6">Prepare-se para dias ao ar livre e para o clima da Ilha do Bananal.</p></div><ul className="packing-list">{[[Droplets, 'Higiene pessoal'], [Sun, 'Protetor solar'], [Bug, 'Repelente'], [Shirt, 'Roupas leves e proteção solar'], [Fish, 'Equipamentos de pesca'], [Backpack, 'Itens pessoais']].map(([Icon, text]) => { const ItemIcon = Icon as typeof Droplets; return <li key={String(text)}><ItemIcon />{String(text)}</li>; })}</ul></div><div id="guias" className="guides-copy editorial-intro"><div><div className="eyebrow section-eyebrow">Quem conhece estas águas</div><h2 className="section-title">Guias locais.<br /><em>Conhecimento de perto.</em></h2></div><div className="editorial-copy"><p>Os guias locais acompanham a pescaria e conhecem os pontos de pesca da região. Um olhar atento ao ambiente e a experiência de quem tem essas águas como parte do dia a dia.</p><p>Da escolha do ponto ao próximo arremesso, você conta com o acompanhamento da equipe.</p></div></div></section>
+      <section id="levar" className="section-camp section-rule container-camp"><div className="packing-layout"><div><div className="eyebrow section-eyebrow">{t("Na sua bagagem")}</div><h2 className="section-title">{t("Leve o essencial.")}<br /><em>{t("Volte com histórias.")}</em></h2><p className="editorial-copy mt-6">{t("Prepare-se para dias ao ar livre e para o clima da Ilha do Bananal.")}</p></div><ul className="packing-list">{[[Droplets, t('Higiene pessoal')], [Sun, t('Protetor solar')], [Bug, t('Repelente')], [Shirt, t('Roupas leves com proteção solar')], [Fish, t('Equipamentos de pesca')], [Backpack, t('Itens pessoais')]].map(([Icon, text]) => { const ItemIcon = Icon as typeof Droplets; return <li key={String(text)}><ItemIcon />{t(String(text))}</li>; })}</ul></div><div id="guias" className="guides-copy editorial-intro"><div><div className="eyebrow section-eyebrow">{t("Quem conhece estas águas")}</div><h2 className="section-title">{t("Guias nativos.")}<br /><em>{t("Conhecimento de perto.")}</em></h2></div><div className="editorial-copy"><p>{t("Os ")}<strong>{t("guias locais indígenas")}</strong>{t(", acompanham a pescaria e conhecem os pontos de pesca da região. Um olhar atento ao ambiente e a experiência de quem tem essas águas como parte do dia a dia.")}</p><p>{t("Da escolha do ponto ao próximo arremesso, você conta com o acompanhamento da equipe.")}</p></div></div></section>
 
       <section id="pacote" className="section-camp package-band">
         <div className="container-camp">
           <div className="package-heading">
-            <div className="eyebrow section-eyebrow">A sua próxima pescaria</div>
-            <h2 className="section-title">4 dias de pesca.<br /><em>5 noites de Bananal Camp.</em></h2>
+            <div className="eyebrow section-eyebrow">{t("A sua próxima pescaria")}</div>
+            <h2 className="section-title">{t("4 dias de pesca.")}<br /><em>{t("5 noites de Bananal Camp.")}</em></h2>
             <p className="package-note">
               <MapPin aria-hidden="true" />
-              <span>Ponto de encontro em Barreira da Cruz–TO, onde começa o traslado incluído até o Bananal Camp.</span>
+              <span>{t("Ponto de encontro em Barreira da Cruz–TO, onde começa o traslado incluído até o Bananal Camp.")}</span>
             </p>
           </div>
           <div className="package-grid">
             <div>
-              <h3>O que está incluído</h3>
-              <ul className="package-list">{included.map(text => <li key={text}><Check />{text}</li>)}</ul>
-              <div className="package-cta-desktop">{packageCta}</div>
+              <h3>{t("O que está incluído")}</h3>
+              <ul className="package-list">{included.map(text => <li key={text}><Check />{t(text)}</li>)}</ul>
+
             </div>
             <div>
-              <h3>Despesas à parte</h3>
-              <ul className="package-list">{excluded.map(text => <li key={text}><Minus />{text}</li>)}</ul>
-              <p className="package-transfer-note"><strong>Observação:</strong> temos a opção de transfer saindo de Palmas, ida e volta, sob consulta.</p>
+              <h3>{t("Despesas à parte")}</h3>
+              <ul className="package-list">{excluded.map(text => <li key={text}><Minus /><span>{t(text)}{text === 'Licença de pesca' && <> {t(" - ")}<a className="text-primary underline underline-offset-4 hover:opacity-80" href="https://www.gov.br/pt-br/servicos/solicitar-licenca-de-pescador-amador-ou-esportivoo" target="_blank" rel="noopener noreferrer">{t("Solicite a sua aqui")}</a></>}</span></li>)}</ul>
+              <p className="package-transfer-note"><strong>{t("Observação:")}</strong> {t(" temos a opção de transfer saindo de Palmas, ida e volta, sob consulta.")}</p>
             </div>
             <div className="schedule">
-              <h3>Os seus dias por aqui</h3>
-              {schedule.map(item => <div key={item.day}><strong>{item.day}</strong><p>{item.activity}</p></div>)}
+              <h3>{t("Os seus dias por aqui")}</h3>
+              {schedule.map(item => <div key={item.day}><strong>{t(item.day)}</strong><p>{t(item.activity)}</p></div>)}
             </div>
+            <div className="package-cta-desktop">{packageCta}</div>
+            <div className="catch-release-notice catch-release-desktop"><CatchReleaseIcon /><p>{t("Nossa Operação é 100 % proibido a matança de qualquer peixe, sendo estritamente pescaria apenas esportiva (Pesque e solte)")}</p></div>
           </div>
-          <div className="package-cta-mobile">{packageCta}</div>
+          <div className="package-cta-mobile">{packageCta}</div><div className="catch-release-notice catch-release-mobile"><CatchReleaseIcon /><p>{t("Nossa Operação é 100 % proibido a matança de qualquer peixe, sendo estritamente pescaria apenas esportiva (Pesque e solte)")}</p></div>
         </div>
       </section>
 
-      <section id="datas" className="section-camp container-camp"><div className="booking-heading"><div className="eyebrow">Junho a outubro · Temporada 2027</div><h2 className="section-title">QUAL VAI SER A SUA<br /><em>SEMANA AQUI NO BANANAL CAMP?</em></h2><p>Escolha uma semana que você tenha interesse. Não é uma reserva.</p></div><div className="months" role="tablist" aria-label="Meses da temporada">{months.map(item => <Button key={item} variant="ghost" role="tab" aria-selected={month === item} className="month-button" onClick={() => { setMonth(item); setWeek(null); }}>{item}</Button>)}</div><div className="weeks" aria-label={`Semanas de ${month}`}>{weeks.map(item => <Button key={item} variant="ghost" className="week-button" aria-pressed={week === item} onClick={() => setWeek(item)}>{item}ª semana<small>{month} · 2027</small></Button>)}</div><div className="booking-bottom"><p className="selection-summary">{week ? <><CalendarDays size={17} className="inline mr-2" /><strong>{week}ª semana de {month.toLowerCase()} de 2027</strong></> : 'Uma pescaria inesquecível começa com uma escolha.'}</p><Button asChild className="camp-cta"><a href={whatsappUrl(bookingMessage ?? undefined)} target="_blank" rel="noopener noreferrer">Continuar no WhatsApp <WhatsAppIcon /></a></Button></div><p className="booking-fine">A equipe confirma as datas exatas, a disponibilidade e a reserva durante o atendimento. A seleção de uma semana não garante uma reserva.</p></section>
+      <aside className="fishing-license-banner" aria-label={t("Licença de pesca")}>
+        <img className="fishing-license-background" src={`${import.meta.env.BASE_URL}padrao-peixes-licenca.png`} alt="" loading="lazy" />
+        <div className="container-camp fishing-license-content">
+          <p>{t("Tire ou renove sua licença de pesca")}</p>
+          <a className="fishing-license-cta" href="https://www.gov.br/pt-br/servicos/solicitar-licenca-de-pescador-amador-ou-esportivoo" target="_blank" rel="noopener noreferrer">{t("Solicitar ")}<ArrowRight aria-hidden="true" /></a>
+        </div>
+      </aside>
+      <section id="datas" className="section-camp container-camp"><div className="booking-heading"><div className="eyebrow">{t("Junho a outubro · Temporada 2027")}</div><h2 className="section-title">{t("QUAL VAI SER A SUA")}<br /><em>{t("SEMANA AQUI NO BANANAL CAMP?")}</em></h2><p>{t("Escolha uma semana que você tenha interesse. Não é uma reserva.")}</p></div><div className="months" role="tablist" aria-label={t("Meses da temporada")}>{months.map(item => <Button key={item} variant="ghost" role="tab" aria-selected={month === item} className="month-button" onClick={() => { setMonth(item); setWeek(null); }}>{t(item)}</Button>)}</div><div className="weeks" aria-label={t(`Semanas de ${month}`)}>{weeks.map(item => <Button key={item} variant="ghost" className="week-button" aria-pressed={week === item} onClick={() => setWeek(item)}>{weekLabel(language, item)}<small>{t(month)} {t(" · 2027")}</small></Button>)}</div><div className="booking-bottom"><p className="selection-summary">{week ? <><CalendarDays size={17} className="inline mr-2" /><strong>{weekLabel(language, week, month)}</strong></> : t('Uma pescaria inesquecível começa com uma escolha.')}</p><Button asChild className="camp-cta"><a href={whatsappUrl(bookingMessage ?? undefined)} target="_blank" rel="noopener noreferrer">{t("Continuar no WhatsApp ")}<WhatsAppIcon /></a></Button></div><p className="booking-fine">{t("A equipe confirma as datas exatas, a disponibilidade e a reserva durante o atendimento. A seleção de uma semana não garante uma reserva.")}</p></section>
     </main>
 
-    <footer className="camp-footer"><div className="container-camp"><div className="footer-main"><a href="#inicio" aria-label="Bananal Camp — início"><img src={assetUrl(logo)} className="logo" alt="Bananal Camp" loading="lazy" /></a><div><div className="eyebrow">Eco pousada de pesca esportiva</div><p>Ilha do Bananal · Tocantins · Brasil</p><p className="eyebrow">-10.587418, -50.256313</p></div><div className="footer-socials" aria-label="Redes sociais"><a href="https://www.instagram.com/bananalcamp/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Instagram size={20} /></a><a href="https://www.facebook.com/bananalcamp" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><Facebook size={20} /></a><a href="https://www.youtube.com/@BananalCamp" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><Youtube size={20} /></a><a href="https://www.tiktok.com/@bananalcamp" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><TikTokIcon /></a></div></div><div className="footer-bottom"><span>© Bananal Camp 2027. Todos os direitos reservados.</span><span className="footer-credit">Natureza. Pesca. Histórias. <a href="https://www.instagram.com/clementonistudio/" target="_blank" rel="noopener noreferrer">Clementoni Studio</a></span></div></div></footer>
-    <div className="floating-controls">{showTop && <Button variant="ghost" size="icon" className="floating-button top-button" aria-label="Voltar ao topo" title="Voltar ao topo" onClick={() => document.getElementById('inicio')?.scrollIntoView()}><ArrowUp /></Button>}<Button asChild variant="ghost" size="icon" className="floating-button whatsapp-button"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" aria-label="Conversar pelo WhatsApp" title="Conversar pelo WhatsApp"><WhatsAppIcon /></a></Button></div>
-    {menuOpen && <div className="nav-overlay" ref={menuRef} role="dialog" aria-modal="true" aria-label="Menu de navegação" onClick={event => {
+    <footer className="camp-footer"><div className="container-camp"><div className="footer-main"><a href="#inicio" aria-label={t("Bananal Camp — início")}><img src={assetUrl(logo)} className="logo" alt={t("Bananal Camp")} loading="lazy" /></a><div><div className="eyebrow">{t("Eco pousada de pesca esportiva")}</div><p>{t("Ilha do Bananal · Tocantins · Brasil")}</p><p className="eyebrow">{t("-10.587418, -50.256313")}</p></div><div className="footer-socials" aria-label={t("Redes sociais")}><a href="https://www.instagram.com/bananalcamp/" target="_blank" rel="noopener noreferrer" aria-label={t("Instagram")}><Instagram size={20} /></a><a href="https://www.facebook.com/bananalcamp" target="_blank" rel="noopener noreferrer" aria-label={t("Facebook")}><Facebook size={20} /></a><a href="https://www.youtube.com/@BananalCamp" target="_blank" rel="noopener noreferrer" aria-label={t("YouTube")}><Youtube size={20} /></a><a href="https://www.tiktok.com/@bananalcamp" target="_blank" rel="noopener noreferrer" aria-label={t("TikTok")}><TikTokIcon /></a></div></div><div className="footer-bottom"><span>{t("© Bananal Camp 2027. Todos os direitos reservados.")}</span><span className="footer-credit">{t("Natureza. Pesca. Histórias. ")}<a href="https://www.instagram.com/clementonistudio/" target="_blank" rel="noopener noreferrer">{t("Clementoni Studio")}</a></span></div></div></footer>
+    <div className="floating-controls">{showTop && <Button variant="ghost" size="icon" className="floating-button top-button" aria-label={t("Voltar ao topo")} title={t("Voltar ao topo")} onClick={() => document.getElementById('inicio')?.scrollIntoView()}><ArrowUp /></Button>}<Button asChild variant="ghost" size="icon" className="floating-button whatsapp-button"><a href={whatsappUrl(language === 'BR' ? undefined : t("Olá, gostaria de saber mais sobre as datas de pesca esportiva de 2027!"))} target="_blank" rel="noopener noreferrer" aria-label={t("Conversar pelo WhatsApp")} title={t("Conversar pelo WhatsApp")}><WhatsAppIcon /></a></Button></div>
+    {menuOpen && <div className="nav-overlay" ref={menuRef} role="dialog" aria-modal="true" aria-label={t("Menu de navegação")} onClick={event => {
       if (event.target === event.currentTarget) {
         setMenuOpen(false);
         triggerRef.current?.focus();
       }
-    }}><div className="container-camp"><div className="nav-top"><a href="#inicio" aria-label="Bananal Camp — início" onClick={() => setMenuOpen(false)}><img className="logo" src={assetUrl(logo)} alt="Bananal Camp" /></a><Button variant="ghost" className="menu-trigger" aria-label="Fechar menu" onClick={() => { setMenuOpen(false); triggerRef.current?.focus(); }}>FECHAR <X /></Button></div><nav className="nav-links">{navigation.map(([id, label], index) => <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}><small>{String(index + 1).padStart(2, '0')}</small>{label}</a>)}</nav><p className="eyebrow pb-10">Bananal Camp · Ilha do Bananal · Temporada 2027</p></div></div>}
+    }}><div className="container-camp"><div className="nav-top"><a href="#inicio" aria-label={t("Bananal Camp — início")} onClick={() => setMenuOpen(false)}><img className="logo" src={assetUrl(logo)} alt={t("Bananal Camp")} /></a><Button variant="ghost" className="menu-trigger" aria-label={t("Fechar menu")} onClick={() => { setMenuOpen(false); triggerRef.current?.focus(); }}>{t("FECHAR ")}<X /></Button></div><nav className="nav-links">{navigation.map(([id, label], index) => <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}><small>{String(index + 1).padStart(2, '0')}</small>{t(label)}</a>)}</nav><p className="eyebrow pb-10">{t("Bananal Camp · Ilha do Bananal · Temporada 2027")}</p></div></div>}
   </>;
 }

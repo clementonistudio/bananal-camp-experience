@@ -3,7 +3,7 @@ export const weeks = [1, 2, 3, 4] as const;
 export const announcement = { id: 'temporada-2027-v1', active: true, text: 'Temporada de 2027 aberta. De junho a outubro. Qual data é interessante pra você?' };
 export const whatsappNumber = '5563991019101';
 export const schedule = [
-  { day: 'Segunda-feira', activity: 'Saída e check-in após o almoço' },
+  { day: 'Segunda-feira', activity: 'Check-in após as 14h' },
   { day: 'Terça a sexta', activity: 'Pesca das 7h às 12h e das 13h às 18h' },
   { day: 'Sábado', activity: 'Check-out após o café da manhã' },
 ];

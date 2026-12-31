@@ -1,3 +1,4 @@
+import { useTranslation } from '@/lib/language';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { ChevronLeft, ChevronRight, Maximize, Play, Volume2, VolumeX, X } from 'lucide-react';
 import { closeOnBackdropClick } from '@/lib/dialog';
@@ -6,6 +7,7 @@ import { CampVideo } from '@/components/camp-video';
 type GalleryItem = { src: string; previewSrc?: string; label: string; video?: boolean; poster?: string; previewVolume?: number };
 
 function PreviewVideo({ item, suspended, onExpand }: { item: GalleryItem; suspended: boolean; onExpand: (trigger: HTMLButtonElement) => void }) {
+  const { t } = useTranslation();
   const video = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(true);
   const [visible, setVisible] = useState(false);
@@ -19,7 +21,7 @@ function PreviewVideo({ item, suspended, onExpand }: { item: GalleryItem; suspen
     if (!element) return;
 
     const observer = new IntersectionObserver(([entry]) => {
-      const inView = entry.intersectionRatio >= 0.25;
+      const inView = (entry?.intersectionRatio ?? 0) >= 0.25;
       setVisible(inView);
       if (inView) setLoaded(true);
     }, { threshold: 0.25 });
@@ -48,10 +50,10 @@ function PreviewVideo({ item, suspended, onExpand }: { item: GalleryItem; suspen
   }, [canPlay, previewVolume]);
 
   return <>
-    <button className="camp-gallery-tile-trigger" type="button" aria-label={`Expandir: ${item.label}`} onClick={event => onExpand(event.currentTarget)}>
+    <button className="camp-gallery-tile-trigger" type="button" aria-label={t(`Expandir: ${item.label}`)} onClick={event => onExpand(event.currentTarget)}>
       <CampVideo videoRef={video} src={loaded ? (item.previewSrc ?? item.src) : undefined} poster={item.poster} muted loop playsInline preload="none" onVolumeChange={event => setMuted(event.currentTarget.muted)} />
     </button>
-    <button className="camp-gallery-sound" type="button" aria-label={muted ? 'Ativar som do vídeo' : 'Silenciar vídeo'} onClick={() => {
+    <button className="camp-gallery-sound" type="button" aria-label={t(muted ? 'Ativar som do vídeo' : 'Silenciar vídeo')} onClick={() => {
       const element = video.current;
       if (!element) return;
       if (previewVolume !== undefined) element.volume = previewVolume;
@@ -59,11 +61,12 @@ function PreviewVideo({ item, suspended, onExpand }: { item: GalleryItem; suspen
       element.muted = preferredMute.current;
       void element.play().catch(() => {});
     }}>{muted ? <VolumeX size={18} /> : <Volume2 size={18} />}</button>
-    <button className="camp-gallery-expand-mobile" type="button" aria-label={`Expandir: ${item.label}`} onClick={event => onExpand(event.currentTarget)}><Maximize size={18} /></button>
+    <button className="camp-gallery-expand-mobile" type="button" aria-label={t(`Expandir: ${item.label}`)} onClick={event => onExpand(event.currentTarget)}><Maximize size={18} /></button>
   </>;
 }
 
 export function CampGallery({ label, items }: { label: string; items: GalleryItem[] }) {
+  const { t } = useTranslation();
   const track = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -132,20 +135,20 @@ export function CampGallery({ label, items }: { label: string; items: GalleryIte
     setActive(index);
     const galleryDialog = dialog.current;
     galleryDialog?.showModal();
-    if (window.matchMedia('(max-width: 640px)').matches && galleryDialog?.requestFullscreen) {
+    if (!items[index]?.video && window.matchMedia('(max-width: 640px)').matches && galleryDialog?.requestFullscreen) {
       void galleryDialog.requestFullscreen().catch(() => {});
     }
   }
 
   return (
-    <section className="camp-gallery" aria-label={label}>
+    <section className="camp-gallery" aria-label={t(label)}>
       <div className="camp-gallery-mosaic" data-has-more={hasMore}>
         <div className="camp-gallery-track" ref={track} tabIndex={0}>
           {items.map((item, index) => (
             <div key={item.src} className="camp-gallery-tile">
               {item.video ? <PreviewVideo item={item} suspended={selected != null} onExpand={button => expand(index, button)} /> : (
-                <button className="camp-gallery-tile-trigger" type="button" aria-label={`Expandir: ${item.label}`} onClick={event => expand(index, event.currentTarget)}>
-                  <img src={item.src} alt={item.label} loading="lazy" />
+                <button className="camp-gallery-tile-trigger" type="button" aria-label={t(`Expandir: ${item.label}`)} onClick={event => expand(index, event.currentTarget)}>
+                  <img src={item.src} alt={t(item.label)} loading="lazy" />
                 </button>
               )}
             </div>
@@ -153,17 +156,17 @@ export function CampGallery({ label, items }: { label: string; items: GalleryIte
         </div>
       </div>
       <div className="camp-gallery-controls camp-mosaic-controls">
-        <button type="button" aria-label="Rolar para trás" disabled={!hasPrevious} onClick={() => scrollMosaic(-1)}><ChevronLeft /></button>
-        <button type="button" aria-label="Rolar para frente" disabled={!hasMore} onClick={() => scrollMosaic(1)}><ChevronRight /></button>
+        <button type="button" aria-label={t("Rolar para trás")} disabled={!hasPrevious} onClick={() => scrollMosaic(-1)}><ChevronLeft /></button>
+        <button type="button" aria-label={t("Rolar para frente")} disabled={!hasMore} onClick={() => scrollMosaic(1)}><ChevronRight /></button>
       </div>
-      <dialog ref={dialog} className="camp-gallery-dialog" aria-label={label} onClick={closeOnBackdropClick} onClose={() => { if (document.fullscreenElement === dialog.current) void document.exitFullscreen(); setActive(null); setOffset(0); setTransition(null); swipeStart.current = null; trigger.current?.focus(); }} onKeyDown={event => {
+      <dialog ref={dialog} className="camp-gallery-dialog" data-video={selected?.video || undefined} aria-label={t(label)} onClick={closeOnBackdropClick} onClose={() => { if (document.fullscreenElement === dialog.current) void document.exitFullscreen(); setActive(null); setOffset(0); setTransition(null); swipeStart.current = null; trigger.current?.focus(); }} onKeyDown={event => {
         if (event.target instanceof HTMLVideoElement) return;
         if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
           event.preventDefault();
           step(event.key === 'ArrowLeft' ? -1 : 1);
         }
       }}>
-        <button type="button" className="camp-gallery-close" aria-label="Fechar galeria" onClick={() => dialog.current?.close()}><X /></button>
+        <button type="button" className="camp-gallery-close" aria-label={t("Fechar galeria")} onClick={() => dialog.current?.close()}><X /></button>
         {selected && <>
           <div className="camp-gallery-stage"
             onTouchStart={event => {
@@ -205,17 +208,17 @@ export function CampGallery({ label, items }: { label: string; items: GalleryIte
             } as CSSProperties}>
               {slides.map(({ relative, item }) => <div key={relative} className="camp-gallery-slide" aria-hidden={relative !== 0}>
                 {item?.video ? (
-                  relative === 0 ? <CampVideo key={item.src} src={item.src} poster={item.poster} aria-label={item.label} autoPlay playsInline controls onLoadedMetadata={event => {
+                  relative === 0 ? <CampVideo key={item.src} src={item.src} poster={item.poster} aria-label={t(item.label)} autoPlay playsInline controls onLoadedMetadata={event => {
                     if (item.previewVolume !== undefined) event.currentTarget.volume = item.previewVolume;
                   }} />
                     : item.poster ? <img src={item.poster} alt="" /> : <Play aria-hidden="true" />
-                ) : item && <img src={item.src} alt={relative === 0 ? item.label : ''} />}
+                ) : item && <img src={item.src} alt={t(relative === 0 ? item.label : '')} />}
               </div>)}
             </div>
           </div>
           {items.length > 1 && <div className="camp-gallery-controls camp-gallery-dialog-controls">
-            <button type="button" aria-label="Mídia anterior" onClick={() => step(-1)}><ChevronLeft /></button>
-            <button type="button" aria-label="Próxima mídia" onClick={() => step(1)}><ChevronRight /></button>
+            <button type="button" aria-label={t("Mídia anterior")} onClick={() => step(-1)}><ChevronLeft /></button>
+            <button type="button" aria-label={t("Próxima mídia")} onClick={() => step(1)}><ChevronRight /></button>
           </div>}
         </>}
       </dialog>

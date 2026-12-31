@@ -14,7 +14,7 @@ export default (env: ConfigEnv) => {
   const pagesPreview = env.mode === "pages";
 
   return defineConfig({
-    ...(pagesPreview ? { vite: { base: "/bananal-camp-experience/" }, nitro: false as const } : {}),
+    ...(pagesPreview ? { vite: { base: "/bananal-camp-experience/", build: { copyPublicDir: false } }, nitro: false as const } : {}),
     tanstackStart: {
       // Keep SSR errors routed through src/server.ts.
       server: { entry: "server" },

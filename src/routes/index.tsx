@@ -22,10 +22,10 @@ function assetUrl(asset: { project_id: string; url: string }) {
 const shareUrl = import.meta.env.MODE === 'pages'
   ? 'https://clementonistudio.github.io/bananal-camp-experience/'
   : 'https://www.bananalcamp.com.br/';
-const shareImage = `${shareUrl}pesca-bananalcamp-temporada-2027.jpg`;
+const shareImage = `${shareUrl}galerias/acomodacoes/IG-DMDsCKJMi4w-08.jpg`;
 const shareTitle = 'Eco Pousada Bananal Camp - Temporada de Pesca 2027 Aberta';
 const shareDescription = 'De junho a outubro, desfrute de uma aventura única de pesca na maior ilha fluvial do mundo!';
-const shareImageAlt = 'Pescador sorrindo com um tucunaré no Bananal Camp';
+const shareImageAlt = 'Chalé de madeira do Bananal Camp entre árvores';
 const heroAlt = 'Vista aérea do píer e dos barcos do Bananal Camp junto à mata e às águas da Ilha do Bananal';
 const experienceMedia = `${import.meta.env.BASE_URL}galerias/experiencia/`;
 const accommodationMedia = `${import.meta.env.BASE_URL}galerias/acomodacoes/`;
@@ -63,8 +63,8 @@ export const Route = createFileRoute('/')({
     { property: 'og:url', content: shareUrl },
     { property: 'og:image', content: shareImage },
     { property: 'og:image:type', content: 'image/jpeg' },
-    { property: 'og:image:width', content: '1200' },
-    { property: 'og:image:height', content: '630' },
+    { property: 'og:image:width', content: '1440' },
+    { property: 'og:image:height', content: '1800' },
     { property: 'og:image:alt', content: shareImageAlt },
     { name: 'twitter:card', content: 'summary_large_image' },
     { name: 'twitter:title', content: shareTitle },

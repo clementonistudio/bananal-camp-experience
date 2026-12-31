@@ -6,7 +6,10 @@ mkdirSync(output, { recursive: true });
 cpSync('dist/client', output, { recursive: true });
 const source = readFileSync('src/routes/index.tsx', 'utf8');
 const folders = { experienceMedia: 'experiencia', accommodationMedia: 'acomodacoes', mealsMedia: 'alimentacao', boatsMedia: 'embarcacoes', heroMedia: 'hero' };
-const assets = new Set(['favicon.png', 'robots.txt', 'padrao-peixes-licenca.png', 'pesca-bananalcamp-temporada-2027.jpg']);
+const assets = new Set(['favicon.png', 'robots.txt', 'padrao-peixes-licenca.png']);
+const shareImage = source.match(/const shareImage = `\$\{shareUrl\}([^`?]+)`/);
+if (!shareImage) throw new Error('Missing share image configuration');
+assets.add(shareImage[1]);
 for (const [variable, folder] of Object.entries(folders)) {
   const pattern = new RegExp('\\$\\{' + variable + '\\}([^`]+)', 'g');
   for (const match of source.matchAll(pattern)) assets.add(`galerias/${folder}/${match[1]}`);

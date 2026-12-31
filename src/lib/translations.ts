@@ -826,5 +826,9 @@ export const translations: Record<string, readonly [string, string]> = {
   "Idioma": [
     "Language",
     "Idioma"
+  ],
+  "Chalé de madeira do Bananal Camp entre árvores": [
+    "Wooden cabin at Bananal Camp surrounded by trees",
+    "Cabaña de madera de Bananal Camp entre árboles"
   ]
 };
